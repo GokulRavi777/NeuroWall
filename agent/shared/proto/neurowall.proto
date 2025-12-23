@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package neurowall;
+
+// Telemetry service
+service TelemetryService {
+    rpc SendTelemetry(TelemetryBatch) returns (TelemetryResponse);
+    rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+}
+
+// Policy service
+service PolicyService {
+    rpc GetPolicy(PolicyRequest) returns (PolicyResponse);
+    rpc RegisterDevice(DeviceRegistration) returns (DeviceRegistrationResponse);
+}
+
+// Messages
+message TelemetryBatch {
+    string device_id = 1;
+    repeated TelemetryEntry entries = 2;
+}
+
+message TelemetryEntry {
+    uint32 process_id = 1;
+    string process_name = 2;
+    optional string destination_ip = 3;
+    optional uint32 destination_port = 4;
+    optional string domain = 5;
+    string protocol = 6;
+    uint64 bytes_sent = 7;
+    uint64 bytes_received = 8;
+    string action_taken = 9;
+    optional uint32 rule_applied = 10;
+    int64 timestamp = 11;
+}
+
+message TelemetryResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message HeartbeatRequest {
+    string device_id = 1;
+    string hostname = 2;
+    string platform = 3;
+    string agent_version = 4;
+}
+
+message HeartbeatResponse {
+    bool success = 1;
+    bool policy_updated = 2;
+}
+
+message PolicyRequest {
+    string device_id = 1;
+}
+
+message PolicyResponse {
+    string policy_id = 1;
+    string device_id = 2;
+    repeated FirewallRule rules = 3;
+    string signature = 4;
+    string generated_at = 5;
+}
+
+message FirewallRule {
+    uint32 id = 1;
+    string name = 2;
+    string action = 3;
+    optional string destination_ip = 4;
+    optional uint32 destination_port = 5;
+    optional string domain = 6;
+    optional string protocol = 7;
+    optional uint32 application_id = 8;
+    uint32 priority = 9;
+}
+
+message DeviceRegistration {
+    string device_id = 1;
+    string hostname = 2;
+    string platform = 3;
+    optional string ip_address = 4;
+    optional string mac_address = 5;
+    string agent_version = 6;
+}
+
+message DeviceRegistrationResponse {
+    bool success = 1;
+    string message = 2;
+}
+
