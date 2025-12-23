@@ -1,0 +1,27 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+# Note: Using psycopg3 for Python 3.13+ compatibility
+# If you need psycopg2-binary, use Python 3.11 or 3.12
+alembic
+pydantic
+pydantic-settings
+email-validator
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==3.2.2
+python-multipart
+websockets
+celery
+redis
+grpcio
+grpcio-tools
+cryptography
+python-dotenv
+numpy
+pandas 
+scipy
+# Removed pandas and scipy - not used in ML engine (only numpy is needed)
+# If you need them later, install separately: pip install pandas scipy
+
