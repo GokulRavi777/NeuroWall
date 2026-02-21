@@ -11,6 +11,8 @@ import { useWebSocket } from '@/hooks/useWebSocket'
 
 type View = 'stats' | 'rules' | 'devices' | 'alerts' | 'logs'
 
+import axios from 'axios'
+
 export default function Dashboard() {
   const [currentView, setCurrentView] = useState<View>('stats')
   const [alerts, setAlerts] = useState<any[]>([])
@@ -18,6 +20,26 @@ export default function Dashboard() {
   const { lastMessage, readyState } = useWebSocket(
     `${process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000'}/ws/alerts`
   )
+
+  useEffect(() => {
+    // Fetch initial alerts
+    const fetchInitialAlerts = async () => {
+      try {
+        const token = localStorage.getItem('token')
+        if (!token) return
+
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/alerts`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        )
+        setAlerts(response.data)
+      } catch (e) {
+        console.error('Failed to fetch initial alerts:', e)
+      }
+    }
+
+    fetchInitialAlerts()
+  }, [])
 
   useEffect(() => {
     if (lastMessage) {

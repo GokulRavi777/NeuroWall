@@ -4,8 +4,10 @@ import random
 import time
 from datetime import datetime, timezone
 
+import os
+
 # Config
-API_URL = "http://localhost:8000/api/v1"
+API_URL = os.getenv("API_URL", "http://localhost:8000/api/v1")
 
 def login():
     try:

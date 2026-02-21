@@ -7,8 +7,10 @@ import urllib.parse
 import sys
 from datetime import datetime
 
+import os
+
 # Configuration
-API_URL = "http://localhost:8000/api/v1"
+API_URL = os.getenv("API_URL", "http://localhost:8000/api/v1")
 USERNAME = "admin"
 PASSWORD = "admin123"
 DEVICE_ID = "simulation-pc-001"
@@ -126,7 +128,7 @@ def main():
             make_request("telemetry/", "POST", telemetry_data, token)
             log(f"Sent log: {app} -> {action.upper()}")
             
-            time.sleep(2)
+            time.sleep(0.1)
             
     except KeyboardInterrupt:
         log("🛑 Simulation stopped")

@@ -55,25 +55,26 @@ NeuroWall is a production-ready, AI-driven per-application firewall system for e
 
 ### Using Docker Compose (Recommended)
 
+**This is the easiest way to run the full demo (Backend + Dashboard + AI Simulator).**
+
+1. **Start all services:**
+   ```bash
+   docker-compose up -d --build
+   ```
+
+2. **Access the Dashboard:**
+   - Open [http://localhost:3000](http://localhost:3000)
+   - Login with default credentials:
+     - **Username:** `admin`
+     - **Password:** `admin123`
+
+> **Note:** The `simulator` container will automatically start generating traffic and simulated attacks. You do NOT need to run any extra scripts.
+
+### Checking Logs
+To see the simulated traffic in real-time in your terminal:
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd neurowall
-
-# Start all services
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
-
-# Stop services
-docker-compose down
+docker-compose logs -f simulator
 ```
-
-The system will be available at:
-- **Dashboard**: http://localhost:3000
-- **API**: http://localhost:8000
-- **API Docs**: http://localhost:8000/docs
 
 ### Manual Setup
 
